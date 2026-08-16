@@ -1,0 +1,237 @@
+{
+    "info": {
+        "_postman_id": "cse230c-week7-task-api",
+        "name": "CSE230C Week 7 - Task REST API",
+        "description": "REST API collection for the CSE230C Week 7 collaborative To-Do List application.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:4000"
+        },
+        {
+            "key": "taskId",
+            "value": ""
+        }
+    ],
+
+    "item": [
+
+        {
+            "name": "1. CREATE - Create Task",
+            "request": {
+                "method": "POST",
+
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Complete CSE230C Week 7 Assignment\",\n    \"description\": \"Implement the Task REST API\",\n    \"isCompleted\": false,\n    \"dueDate\": \"2026-08-20T18:00:00.000Z\"\n}"
+                },
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "2. READ ALL - Get All Tasks",
+            "request": {
+                "method": "GET",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "3. READ ALL - Get Completed Tasks",
+            "request": {
+                "method": "GET",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks?completed=true",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks"
+                    ],
+                    "query": [
+                        {
+                            "key": "completed",
+                            "value": "true"
+                        }
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "4. READ ONE - Get Task By ID",
+            "request": {
+                "method": "GET",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks",
+                        "{{taskId}}"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "5. UPDATE - Update Task",
+            "request": {
+                "method": "PUT",
+
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Updated CSE230C Week 7 Assignment\",\n    \"description\": \"Task has been updated successfully\",\n    \"isCompleted\": true,\n    \"dueDate\": \"2026-08-21T18:00:00.000Z\"\n}"
+                },
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks",
+                        "{{taskId}}"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "6. DELETE - Delete Task",
+            "request": {
+                "method": "DELETE",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks",
+                        "{{taskId}}"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "7. ERROR - Missing Title",
+            "request": {
+                "method": "POST",
+
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"description\": \"This task has no title\"\n}"
+                },
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "8. ERROR - Task Not Found",
+            "request": {
+                "method": "GET",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks/000000000000000000000000",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks",
+                        "000000000000000000000000"
+                    ]
+                }
+            }
+        },
+
+        {
+            "name": "9. ERROR - Invalid Completed Filter",
+            "request": {
+                "method": "GET",
+
+                "url": {
+                    "raw": "{{baseUrl}}/api/tasks?completed=yes",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "tasks"
+                    ],
+                    "query": [
+                        {
+                            "key": "completed",
+                            "value": "yes"
+                        }
+                    ]
+                }
+            }
+        }
+
+    ]
+}
